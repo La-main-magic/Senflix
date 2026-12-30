@@ -5,18 +5,139 @@
 <meta name="theme-color" content="#101010">
 <title>Ciné-Salon 2.0 — Black Codeur</title>
 <style>
-:root{--bg:#0c0d0f;--panel:#15171a;--panel2:#1c1f23;--line:#292d32;--text:#f4f4f4;--muted:#9ca3af;--orange:#ff7a1a;--green:#30c48d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,Segoe UI,Arial,sans-serif}
-button,input{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;font-weight:700;background:var(--orange);color:#17100a}button:disabled{opacity:.45;cursor:not-allowed}
-input{width:100%;background:#0e1012;color:white;border:1px solid var(--line);border-radius:10px;padding:12px;outline:none}input:focus{border-color:var(--orange)}
-.top{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 4vw;background:#101113;position:sticky;top:0;z-index:5}
-.brand{font-weight:900;letter-spacing:.4px;font-size:19px}.brand span{color:var(--orange)}.by{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:2px}.status{font-size:12px;color:var(--muted)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#d39b39;margin-right:7px}
-main{max-width:1440px;margin:auto;padding:25px 3vw}.welcome{max-width:520px;margin:7vh auto;background:var(--panel);border:1px solid var(--line);padding:30px;border-radius:20px;box-shadow:0 20px 70px #0006}
-h1{font-size:28px;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 24px}.field{margin:14px 0}.field label{display:block;font-size:12px;color:var(--muted);margin:0 0 7px}.actions{display:flex;gap:10px;flex-wrap:wrap}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.full{width:100%}.divider{display:flex;align-items:center;gap:12px;color:#69717c;font-size:12px;margin:18px 0}.divider:before,.divider:after{content:"";height:1px;background:var(--line);flex:1}
-.hidden{display:none!important}.roomhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}.roomcode{font-weight:800;letter-spacing:2px;color:var(--orange)}.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px}.maincol{min-width:0}.stage{background:#050607;border:1px solid var(--line);border-radius:16px;overflow:hidden;min-height:420px;display:flex;flex-direction:column}
-.stagebar{display:flex;align-items:center;justify-content:space-between;padding:12px 15px;background:#121416;border-bottom:1px solid var(--line);gap:10px;flex-wrap:wrap}.stagebar strong{font-size:13px}.stagebody{flex:1;min-height:360px;display:flex;align-items:center;justify-content:center;position:relative}.browserbox{width:100%;height:100%;min-height:360px;display:flex;flex-direction:column}.browsernotice{padding:9px 13px;color:#aeb4bc;background:#191c20;font-size:12px}.browserframe{border:0;width:100%;height:100%;min-height:330px;background:white}.empty{max-width:500px;text-align:center;padding:30px;color:var(--muted)}.empty .big{font-size:42px;margin-bottom:10px}.urlbar{display:flex;gap:8px;padding:12px;background:#111315;border-top:1px solid var(--line)}.urlbar input{min-width:0}
-.side{background:var(--panel);border:1px solid var(--line);border-radius:15px;display:flex;flex-direction:column;min-height:420px;overflow:hidden}.tabs{display:flex;border-bottom:1px solid var(--line)}.tab{flex:1;border-radius:0;background:transparent;color:var(--muted)}.tab.active{color:var(--orange);border-bottom:2px solid var(--orange)}.sidecontent{padding:15px;overflow:auto;flex:1}.people{display:flex;flex-direction:column;gap:10px}.person{display:flex;align-items:center;gap:10px}.avatar{width:32px;height:32px;border-radius:50%;background:#34251b;color:#ffb477;display:grid;place-items:center;font-weight:800}.person small{color:var(--muted);display:block}.hosttag{margin-left:auto;font-size:10px;color:var(--orange)}.chatlog{height:300px;overflow:auto;display:flex;flex-direction:column;gap:10px}.bubble{background:#202328;border-radius:10px;padding:9px 11px;overflow-wrap:anywhere}.bubble b{font-size:12px;color:var(--orange)}.bubble p{margin:4px 0 0}.chatform{display:flex;gap:7px;margin-top:12px}.chatform input{min-width:0}.chatform button{padding:0 13px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.toolbar button{font-size:12px;padding:9px 12px}.hint{color:var(--muted);font-size:12px;margin-top:12px}.screenvideo{width:100%;height:100%;min-height:360px;object-fit:contain;background:#050505}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#25292e;border:1px solid #41464e;padding:11px 16px;border-radius:10px;z-index:10;box-shadow:0 8px 30px #0008}.footer{text-align:center;color:#666;font-size:11px;padding:28px 0 10px;letter-spacing:1.5px}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.side{min-height:360px}.stage{min-height:380px}.stagebody{min-height:320px}.welcome{margin:4vh auto}.top{padding:0 18px}}
+/* ===== CINE-SALON : ECRAN CINEMA CENTRE ===== */
+
+.stage {
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+  height: auto;
+  min-height: 0;
+  background: #050505;
+  border: 1px solid #292d32;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.stagebody {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #050505;
+  position: relative;
+}
+
+.browserbox {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.browserframe {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  flex: 1;
+  border: none;
+  display: block;
+  background: #fff;
+}
+
+.screenvideo,
+#remoteScreen {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  object-position: center;
+  background: #050505;
+  margin: auto;
+}
+
+.stagebar {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+/* ===== ORDINATEUR ===== */
+
+@media (min-width: 901px) {
+  .maincol {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .stage {
+    max-width: 1150px;
+  }
+
+  .stagebody {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* ===== TELEPHONE ===== */
+
+@media (max-width: 900px) {
+  main {
+    padding: 15px 10px;
+  }
+
+  .layout {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .stage {
+    width: 100%;
+    border-radius: 12px;
+  }
+
+  .stagebody {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
+
+  .stagebar {
+    padding: 10px;
+  }
+
+  .toolbar {
+    justify-content: center;
+  }
+
+  .side {
+    width: 100%;
+  }
+}
+
+/* ===== PLEIN ECRAN ===== */
+
+.stage:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  border-radius: 0;
+  background: #000;
+}
+
+.stage:fullscreen .stagebody {
+  flex: 1;
+  aspect-ratio: auto;
+  height: auto;
+}
 </style>
 </head>
 <body>
