@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101010">
+<title>Ciné-Salon 2.0 — Black Codeur</title>
+<style>
+:root{--bg:#0c0d0f;--panel:#15171a;--panel2:#1c1f23;--line:#292d32;--text:#f4f4f4;--muted:#9ca3af;--orange:#ff7a1a;--green:#30c48d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,Segoe UI,Arial,sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;font-weight:700;background:var(--orange);color:#17100a}button:disabled{opacity:.45;cursor:not-allowed}
+input{width:100%;background:#0e1012;color:white;border:1px solid var(--line);border-radius:10px;padding:12px;outline:none}input:focus{border-color:var(--orange)}
+.top{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 4vw;background:#101113;position:sticky;top:0;z-index:5}
+.brand{font-weight:900;letter-spacing:.4px;font-size:19px}.brand span{color:var(--orange)}.by{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:2px}.status{font-size:12px;color:var(--muted)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#d39b39;margin-right:7px}
+main{max-width:1440px;margin:auto;padding:25px 3vw}.welcome{max-width:520px;margin:7vh auto;background:var(--panel);border:1px solid var(--line);padding:30px;border-radius:20px;box-shadow:0 20px 70px #0006}
+h1{font-size:28px;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 24px}.field{margin:14px 0}.field label{display:block;font-size:12px;color:var(--muted);margin:0 0 7px}.actions{display:flex;gap:10px;flex-wrap:wrap}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.full{width:100%}.divider{display:flex;align-items:center;gap:12px;color:#69717c;font-size:12px;margin:18px 0}.divider:before,.divider:after{content:"";height:1px;background:var(--line);flex:1}
+.hidden{display:none!important}.roomhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}.roomcode{font-weight:800;letter-spacing:2px;color:var(--orange)}.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px}.maincol{min-width:0}.stage{background:#050607;border:1px solid var(--line);border-radius:16px;overflow:hidden;min-height:420px;display:flex;flex-direction:column}
+.stagebar{display:flex;align-items:center;justify-content:space-between;padding:12px 15px;background:#121416;border-bottom:1px solid var(--line);gap:10px;flex-wrap:wrap}.stagebar strong{font-size:13px}.stagebody{flex:1;min-height:360px;display:flex;align-items:center;justify-content:center;position:relative}.browserbox{width:100%;height:100%;min-height:360px;display:flex;flex-direction:column}.browsernotice{padding:9px 13px;color:#aeb4bc;background:#191c20;font-size:12px}.browserframe{border:0;width:100%;height:100%;min-height:330px;background:white}.empty{max-width:500px;text-align:center;padding:30px;color:var(--muted)}.empty .big{font-size:42px;margin-bottom:10px}.urlbar{display:flex;gap:8px;padding:12px;background:#111315;border-top:1px solid var(--line)}.urlbar input{min-width:0}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:15px;display:flex;flex-direction:column;min-height:420px;overflow:hidden}.tabs{display:flex;border-bottom:1px solid var(--line)}.tab{flex:1;border-radius:0;background:transparent;color:var(--muted)}.tab.active{color:var(--orange);border-bottom:2px solid var(--orange)}.sidecontent{padding:15px;overflow:auto;flex:1}.people{display:flex;flex-direction:column;gap:10px}.person{display:flex;align-items:center;gap:10px}.avatar{width:32px;height:32px;border-radius:50%;background:#34251b;color:#ffb477;display:grid;place-items:center;font-weight:800}.person small{color:var(--muted);display:block}.hosttag{margin-left:auto;font-size:10px;color:var(--orange)}.chatlog{height:300px;overflow:auto;display:flex;flex-direction:column;gap:10px}.bubble{background:#202328;border-radius:10px;padding:9px 11px;overflow-wrap:anywhere}.bubble b{font-size:12px;color:var(--orange)}.bubble p{margin:4px 0 0}.chatform{display:flex;gap:7px;margin-top:12px}.chatform input{min-width:0}.chatform button{padding:0 13px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.toolbar button{font-size:12px;padding:9px 12px}.hint{color:var(--muted);font-size:12px;margin-top:12px}.screenvideo{width:100%;height:100%;min-height:360px;object-fit:contain;background:#050505}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#25292e;border:1px solid #41464e;padding:11px 16px;border-radius:10px;z-index:10;box-shadow:0 8px 30px #0008}.footer{text-align:center;color:#666;font-size:11px;padding:28px 0 10px;letter-spacing:1.5px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.side{min-height:360px}.stage{min-height:380px}.stagebody{min-height:320px}.welcome{margin:4vh auto}.top{padding:0 18px}}
+</style>
+</head>
+<body>
+<header class="top"><div><div class="brand">CINÉ<span>•</span>SALON 2.0</div><div class="by">POWERED BY BLACK CODEUR</div></div><div class="status"><span class="dot" id="dot"></span><span id="connection">Connexion…</span></div></header>
+<main>
+<section id="lobby" class="welcome">
+<h1>Votre cinéma, votre salon.</h1><p class="sub">Crée une salle privée ou rejoins tes amis pour regarder ensemble.</p>
+<div class="field"><label>TON PSEUDO</label><input id="name" maxlength="24" placeholder="Ex. BlackCodeur"></div>
+<button class="full" id="create">＋ Créer une salle</button>
+<div class="divider">OU REJOINDRE UNE SALLE</div>
+<div class="field"><label>CODE DE LA SALLE</label><input id="roomcode" maxlength="8" placeholder="Ex. A1B2C3" style="text-transform:uppercase"></div>
+<button class="full secondary" id="join">Rejoindre la salle</button>
+<p class="hint">Jusqu'à 12 participants. Aucun compte ni clé API nécessaire.</p>
+</section>
+
+<section id="room" class="hidden">
+<div class="roomhead"><div><div style="font-size:12px;color:var(--muted)">CODE DE LA SALLE</div><div class="roomcode" id="codeLabel">------</div></div><div class="actions"><button class="secondary" id="copy">Copier l'invitation</button><button class="secondary" id="leave">Quitter</button></div></div>
+<div class="layout">
+<div class="maincol">
+<div class="stage">
+<div class="stagebar"><strong id="stageTitle">NAVIGATEUR PARTAGÉ</strong><span id="roleLabel" style="font-size:11px;color:var(--orange)">HÔTE</span></div>
+<div class="stagebody" id="stagebody">
+<div class="empty"><div class="big">◉</div><b>Bienvenue dans votre salle</b><p>L'hôte peut ouvrir un site compatible ou démarrer le partage d'écran.</p></div>
+</div>
+<div class="urlbar" id="urlbar"><input id="url" placeholder="https://exemple.com"><button id="go">Ouvrir</button></div>
+</div>
+<div class="toolbar"><button id="share">▣ Partager mon écran</button><button class="secondary" id="stopshare">Arrêter le partage</button><button class="secondary" id="copycode">Copier le code</button></div>
+<p class="hint" id="stageHint">Astuce : certains sites bloquent l'affichage intégré. Dans ce cas, utilise « Partager mon écran » pour montrer le contenu de ton onglet.</p>
+</div>
+<aside class="side">
+<div class="tabs"><button class="tab active" data-tab="chat">Chat</button><button class="tab" data-tab="people">Participants</button></div>
+<div class="sidecontent" id="chatPane"><div class="chatlog" id="chatlog"></div><form class="chatform" id="chatform"><input id="chatinput" maxlength="500" placeholder="Écrire un message…"><button>➤</button></form></div>
+<div class="sidecontent hidden" id="peoplePane"><div class="people" id="people"></div></div>
+</aside>
+</div>
+</section>
+<div class="footer">CINÉ-SALON 2.0 · POWERED BY BLACK CODEUR</div>
+</main>
+<div id="toast" class="toast hidden"></div>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+(() => {
+const socket = io();
+const $ = id => document.getElementById(id);
+let myId = null, roomCode = null, isHost = false, users = [], peers = new Map(), localStream = null, activeTab = "chat";
+const rtcConfig = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }] };
+
+function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),3200)}
+function setConnected(ok){$("dot").style.background=ok?"#30c48d":"#d39b39";$("connection").textContent=ok?"Connecté au serveur":"Reconnexion…"}
+socket.on("connect",()=>setConnected(true));socket.on("disconnect",()=>setConnected(false));
+function name(){return $("name").value.trim()||"Invité"}
+function enter(data){if(!data.ok)return toast(data.error||"Impossible de rejoindre.");roomCode=data.code;myId=data.userId;$("lobby").classList.add("hidden");$("room").classList.remove("hidden");$("codeLabel").textContent=roomCode;toast("Bienvenue dans la salle "+roomCode)}
+$("create").onclick=()=>socket.emit("room:create",{name:name()},enter);
+$("join").onclick=()=>socket.emit("room:join",{name:name(),code:$("roomcode").value},enter);
+$("roomcode").addEventListener("input",e=>e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,""));
+$("leave").onclick=()=>{stopShare();location.reload()};
+$("copy").onclick=$("copycode").onclick=()=>{const link=location.origin+location.pathname+"?room="+roomCode;navigator.clipboard?.writeText(link).then(()=>toast("Lien d'invitation copié")).catch(()=>toast("Code de salle : "+roomCode))};
+if(new URLSearchParams(location.search).has("room"))$("roomcode").value=new URLSearchParams(location.search).get("room").toUpperCase();
+
+function renderUsers(){ $("people").innerHTML=""; users.forEach(u=>{const d=document.createElement("div");d.className="person";const a=document.createElement("div");a.className="avatar";a.textContent=(u.name||"?")[0].toUpperCase();const info=document.createElement("div");info.innerHTML="<strong></strong><small></small>";info.querySelector("strong").textContent=u.name;info.querySelector("small").textContent=u.id===myId?"Vous": "En ligne";d.append(a,info);if(u.isHost){const tag=document.createElement("span");tag.className="hosttag";tag.textContent="HÔTE";d.append(tag)}$("people").append(d)})}
+socket.on("room:state",s=>{if(!roomCode)return;users=s.users;isHost=s.hostId===myId;$("roleLabel").textContent=isHost?"HÔTE":"INVITÉ";$("urlbar").classList.toggle("hidden",!isHost);$("share").disabled=!isHost;renderUsers();});
+socket.on("room:navigate",({url})=>{if(url){$("url").value=url;showUrl(url)}});
+function showUrl(url){$("stageTitle").textContent="NAVIGATEUR PARTAGÉ";$("stagebody").innerHTML="";const wrap=document.createElement("div");wrap.className="browserbox";const note=document.createElement("div");note.className="browsernotice";note.textContent="Si le site refuse l'intégration, utilise le partage d'écran.";const frame=document.createElement("iframe");frame.className="browserframe";frame.referrerPolicy="strict-origin-when-cross-origin";frame.allow="autoplay; fullscreen; picture-in-picture";frame.src=url;wrap.append(note,frame);$("stagebody").append(wrap)}
+$("go").onclick=()=>{if(!isHost)return;let v=$("url").value.trim();if(!/^https?:\/\//i.test(v))v="https://"+v;try{const u=new URL(v);if(!["http:","https:"].includes(u.protocol))throw 0;socket.emit("room:navigate",{url:u.href})}catch{toast("Adresse web invalide.")}};
+$("url").addEventListener("keydown",e=>{if(e.key==="Enter")$("go").click()});
+
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{activeTab=b.dataset.tab;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));$("chatPane").classList.toggle("hidden",activeTab!=="chat");$("peoplePane").classList.toggle("hidden",activeTab!=="people")});
+$("chatform").onsubmit=e=>{e.preventDefault();const message=$("chatinput").value.trim();if(message){socket.emit("chat:send",{message});$("chatinput").value=""}};
+socket.on("chat:message",m=>{const d=document.createElement("div");d.className="bubble";const b=document.createElement("b");b.textContent=m.name;const p=document.createElement("p");p.textContent=m.message;d.append(b,p);$("chatlog").append(d);$("chatlog").scrollTop=$("chatlog").scrollHeight});
+
+function sendSignal(to,data){socket.emit("rtc:signal",{to,data})}
+async function createPeer(id,initiator){if(peers.has(id))return peers.get(id);const pc=new RTCPeerConnection(rtcConfig);peers.set(id,pc);if(localStream)localStream.getTracks().forEach(t=>pc.addTrack(t,localStream));pc.onicecandidate=e=>{if(e.candidate)sendSignal(id,{candidate:e.candidate})};pc.ontrack=e=>{if(isHost)return;let v=$("remoteScreen");if(!v){$("stagebody").innerHTML="";v=document.createElement("video");v.id="remoteScreen";v.className="screenvideo";v.autoplay=true;v.playsInline=true;$("stagebody").append(v);$("stageTitle").textContent="PARTAGE D'ÉCRAN EN DIRECT"}if(v.srcObject!==e.streams[0])v.srcObject=e.streams[0]};pc.onconnectionstatechange=()=>{if(["failed","closed","disconnected"].includes(pc.connectionState)){pc.close();peers.delete(id)}};if(initiator){const offer=await pc.createOffer();await pc.setLocalDescription(offer);sendSignal(id,{description:pc.localDescription})}return pc}
+socket.on("rtc:signal",async({from,data})=>{try{const pc=await createPeer(from,false);if(data.description){await pc.setRemoteDescription(data.description);if(data.description.type==="offer"){const answer=await pc.createAnswer();await pc.setLocalDescription(answer);sendSignal(from,{description:pc.localDescription})}}else if(data.candidate){await pc.addIceCandidate(data.candidate)}}catch(e){console.error("WebRTC",e)}});
+async function startShare(){if(!isHost)return;try{localStream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});$("stagebody").innerHTML="";const v=document.createElement("video");v.className="screenvideo";v.autoplay=true;v.muted=true;v.playsInline=true;v.srcObject=localStream;$("stagebody").append(v);$("stageTitle").textContent="VOTRE PARTAGE D'ÉCRAN";socket.emit("room:mode",{mode:"screen"});for(const u of users)if(u.id!==myId)await createPeer(u.id,true);localStream.getVideoTracks()[0].onended=stopShare;toast("Partage d'écran démarré")}catch(e){toast("Partage annulé ou indisponible.")}}
+function stopShare(){if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}peers.forEach(p=>p.close());peers.clear();if(isHost&&roomCode){socket.emit("room:mode",{mode:"browser"});$("stagebody").innerHTML='<div class="empty"><div class="big">◉</div><b>Partage terminé</b><p>L’hôte peut ouvrir un site ou relancer le partage.</p></div>'}}
+$("share").onclick=startShare;$("stopshare").onclick=()=>{if(isHost)stopShare()};
+socket.on("room:state",s=>{if(!roomCode)return;if(s.mode==="screen"&&!isHost)$("stageTitle").textContent="PARTAGE D'ÉCRAN EN DIRECT"});
+})();
+</script>
+</body></html>
